@@ -170,6 +170,7 @@ final class ContextInspector {
 			'query_current_post_only',
 			ContextResolver::SETTING_TYPE,
 			ContextResolver::SETTING_EXPLICIT_ID,
+			'earluna_context_record',
 			'use_acf_relationship',
 			'earluna_relationship_field',
 			'earluna_enable_elementor_filter',
@@ -195,7 +196,7 @@ final class ContextInspector {
 
 		foreach ( $settings as $key => $value ) {
 			$key = sanitize_key( $key );
-			if ( ! in_array( $key, $allowed, true ) && 0 !== strpos( $key, 'earluna_flexible_template_' ) ) {
+			if ( ! in_array( $key, $allowed, true ) && 0 !== strpos( $key, 'earluna_pick_' ) && 0 !== strpos( $key, 'earluna_flexible_template_' ) ) {
 				continue;
 			}
 			$clean[ $key ] = $this->sanitize_setting_value( $value, 0 );

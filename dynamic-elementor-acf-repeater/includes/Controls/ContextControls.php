@@ -32,7 +32,7 @@ final class ContextControls {
 
 		if ( $premium ) {
 			$options['current_user'] = __( 'Current User', 'dynamic-elementor-acf-repeater' );
-			$options['explicit']     = __( 'Explicit ACF Object ID', 'dynamic-elementor-acf-repeater' );
+			$options['explicit']     = __( 'Specific Record', 'dynamic-elementor-acf-repeater' );
 		}
 
 		$element->add_control(
@@ -53,6 +53,15 @@ final class ContextControls {
 			return;
 		}
 
+		$condition = array(
+			'use_acf_repeater'     => 'yes',
+			'earluna_context_type' => 'explicit',
+		);
+		if ( class_exists( \ElementorPro\Modules\QueryControl\Module::class ) ) {
+			ProControls\RecordPicker::register( $element, $condition );
+			$condition['earluna_context_record'] = 'manual';
+		}
+
 		$element->add_control(
 			'earluna_context_id',
 			array(
@@ -60,10 +69,7 @@ final class ContextControls {
 				'type'        => Controls_Manager::TEXT,
 				'placeholder' => '123, user_12, category_34, options',
 				'description' => __( 'Use a post ID, user_# ID, taxonomy_# ID, or options.', 'dynamic-elementor-acf-repeater' ),
-				'condition'   => array(
-					'use_acf_repeater'     => 'yes',
-					'earluna_context_type' => 'explicit',
-				),
+				'condition'   => $condition,
 			)
 		);
 	}

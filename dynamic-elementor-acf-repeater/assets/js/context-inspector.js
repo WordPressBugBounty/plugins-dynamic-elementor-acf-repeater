@@ -14,6 +14,7 @@
         'query_current_post_only',
         'earluna_context_type',
         'earluna_context_id',
+        'earluna_context_record',
         'use_acf_relationship',
         'earluna_relationship_field',
         'earluna_enable_elementor_filter',
@@ -67,7 +68,7 @@
         const settings = {};
 
         Object.keys(source).forEach((key) => {
-            if (allowedSettings.has(key) || key.indexOf('earluna_flexible_template_') === 0) {
+            if (allowedSettings.has(key) || key.startsWith('earluna_pick_') || key.indexOf('earluna_flexible_template_') === 0) {
                 settings[key] = source[key];
             }
         });

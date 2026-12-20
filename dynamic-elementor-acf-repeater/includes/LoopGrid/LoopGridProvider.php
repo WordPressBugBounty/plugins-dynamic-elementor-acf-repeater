@@ -232,7 +232,7 @@ class LoopGridProvider {
 		}
 
 		$context = $this->get_context_resolver()->resolve( $settings );
-		$rows    = $this->resolve_row_source_rows( $settings['acf_repeater_field'], $context['acf_object_id'] );
+		$rows    = $context['acf_object_id'] ? $this->resolve_row_source_rows( $settings['acf_repeater_field'], $context['acf_object_id'] ) : array();
 
 		if ( empty( $rows ) && 'auto' === $requested && 'options' !== $context['acf_object_id'] ) {
 			$rows = $this->resolve_row_source_rows( $settings['acf_repeater_field'], 'options' );

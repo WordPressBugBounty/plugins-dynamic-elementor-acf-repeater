@@ -82,6 +82,10 @@ final class ContextResolver {
 				return $this->resolve_user( get_current_user_id(), $requested );
 
 			case 'explicit':
+				$kind = $settings['earluna_context_record'] ?? 'manual';
+				if ( 'manual' !== $kind && '' !== $kind ) {
+					return $this->resolve_selection( $kind, $settings );
+				}
 				$explicit_id = isset( $settings[ self::SETTING_EXPLICIT_ID ] ) ? $settings[ self::SETTING_EXPLICIT_ID ] : '';
 				return $this->resolve_explicit( $explicit_id, $requested );
 		}
@@ -105,6 +109,38 @@ final class ContextResolver {
 		}
 
 		return 'none' !== $queried['type'] ? $queried : $this->missing( 'auto', __( 'No current or queried ACF object could be resolved.', 'dynamic-elementor-acf-repeater' ) );
+	}
+
+	/** A cleared or stale picker must never fall through to a hidden manual ID. */
+	private function resolve_selection( $kind, $settings ) {
+		if ( 'options' === $kind ) {
+			return $this->resolve_explicit( 'options', 'explicit' );
+		}
+		$id = is_string( $kind ) ? ( $settings[ 'earluna_pick_' . $kind ] ?? '' ) : '';
+		if ( ! is_scalar( $id ) || ! preg_match( '/^[1-9][0-9]*$/D', (string) $id ) ) {
+			return $this->missing( 'explicit', __( 'Choose a source record.', 'dynamic-elementor-acf-repeater' ) );
+		}
+		if ( 'post' === $kind ) {
+			$post = get_post( (int) $id );
+			if ( ! $post || 'publish' !== $post->post_status || ! is_post_publicly_viewable( $post ) || ! empty( $post->post_password ) ) {
+				return $this->missing( 'explicit', __( 'The selected post was deleted or is no longer publicly available.', 'dynamic-elementor-acf-repeater' ) );
+			}
+			return $this->resolve_post( $id, 'explicit', $post );
+		}
+		if ( 'user' === $kind ) {
+			$user = get_user_by( 'id', (int) $id );
+			if ( ! $user ) {
+				return $this->missing( 'explicit', __( 'The selected user no longer exists.', 'dynamic-elementor-acf-repeater' ) );
+			}
+			return $this->resolve_user( $id, 'explicit', $user );
+		}
+		if ( preg_match( '/^term_([a-z0-9_-]+)$/D', $kind, $matches ) ) {
+			$term = get_term( (int) $id, $matches[1] );
+			if ( $term && ! is_wp_error( $term ) ) {
+				return $this->context( 'explicit', 'term', $term->taxonomy . '_' . $term->term_id, $term->name, $term->term_id );
+			}
+		}
+		return $this->missing( 'explicit', __( 'The selected taxonomy term no longer exists.', 'dynamic-elementor-acf-repeater' ) );
 	}
 
 	/**

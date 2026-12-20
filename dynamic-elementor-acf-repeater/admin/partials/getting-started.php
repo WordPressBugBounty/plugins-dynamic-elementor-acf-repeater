@@ -18,11 +18,27 @@ $feature_version = defined( 'DYNAMIC_ELEMENTOR_ACF_REPEATER_VERSION' ) ? DYNAMIC
 
 $features = array(
 	array(
+		'eyebrow'  => __( 'Choose a source', 'dynamic-elementor-acf-repeater' ),
+		'title'    => __( 'Find a record by name', 'dynamic-elementor-acf-repeater' ),
+		'copy'     => __( 'Search for a post, page, user or taxonomy term. Choose Options page for global rows, or enter an ACF object ID manually.', 'dynamic-elementor-acf-repeater' ),
+		'location' => __( 'Loop Grid or Loop Carousel → Query → Repeater Context → Specific Record', 'dynamic-elementor-acf-repeater' ),
+		'badge'    => __( 'New in 2.7', 'dynamic-elementor-acf-repeater' ),
+		'class'    => 'blue',
+	),
+	array(
+		'eyebrow'  => __( 'Group rows', 'dynamic-elementor-acf-repeater' ),
+		'title'    => __( 'Turn rows into tabs', 'dynamic-elementor-acf-repeater' ),
+		'copy'     => __( 'Design a Loop Item with a single native Tabs widget and one tab. Bind the title and panel to row fields, then enable Treat rows as tabs on the grid.', 'dynamic-elementor-acf-repeater' ),
+		'location' => __( 'Loop Grid → Content → Tab Rows', 'dynamic-elementor-acf-repeater' ),
+		'badge'    => __( 'New in 2.7', 'dynamic-elementor-acf-repeater' ),
+		'class'    => 'violet',
+	),
+	array(
 		'eyebrow'  => __( 'Discover rows', 'dynamic-elementor-acf-repeater' ),
 		'title'    => __( 'Search, sort, and narrow', 'dynamic-elementor-acf-repeater' ),
 		'copy'     => __( 'Offer keyword search, stable ordering, number or date ranges, and Flexible Content layout selection before final pagination.', 'dynamic-elementor-acf-repeater' ),
 		'location' => __( 'Loop Grid or Loop Carousel → Content → Row Search & Sorting', 'dynamic-elementor-acf-repeater' ),
-		'badge'    => __( 'New in 2.3', 'dynamic-elementor-acf-repeater' ),
+		'badge'    => __( 'Opt in', 'dynamic-elementor-acf-repeater' ),
 		'class'    => 'rose',
 	),
 	array(

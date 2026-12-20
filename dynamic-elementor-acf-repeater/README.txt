@@ -2,9 +2,9 @@
 Contributors: wplunadev
 Tags: elementor, loop grid, repeater fields, acf repeater, dynamic tags
 Requires at least: 6.0
-Tested up to: 7.0
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 2.6.1
+Stable tag: 2.7.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -24,11 +24,11 @@ Please ensure you have these plugins installed and activated before using Dynami
 
 = Compatibility boundary =
 
-Version 2.6.0 is verified with classic Elementor Loop Grid and Loop Carousel widgets. Atomic Elements inside Loop Grids remain an upstream Elementor limitation and are not claimed as supported.
+Version 2.7.0 is verified with classic Elementor Loop Grid and Loop Carousel widgets. Atomic Elements inside Loop Grids remain an upstream Elementor limitation and are not claimed as supported.
 
 Automatic context resolves Elementor's configured preview post, queried term or author objects, the current post, and the ACF Options page fallback. Free users can also select Current Post, Queried Object, or Options directly. Pro adds Current User and explicit post, user, taxonomy-term, or Options object IDs.
 
-The free package boots safely without premium field types, but a compatible Repeater field provider is required before row fields can be created or rendered. Version 2.6.0 was validated with Elementor 4.2.3, Elementor Pro 4.2.2, and Secure Custom Fields 6.9.5. Premium source and premium REST routes are excluded from the free package.
+The free package boots safely without premium field types, but a compatible Repeater field provider is required before row fields can be created or rendered. Version 2.7.0 was tested with WordPress 7.2, Elementor 4.4.3, Elementor Pro 4.4.3, and Secure Custom Fields 6.9.12.1. Premium source and premium REST routes are excluded from the free package.
 
 == Description ==
 
@@ -81,7 +81,8 @@ The Pro version includes everything in the free version, plus a host of advanced
 * Stable Relationship/Post Object field-key paths through Groups, Flexible Content layouts, nested Repeaters, and mixed container combinations
 * Row-scoped Relationship/Post Object queries inside mapped Repeater and Flexible Content Loop Items, including repeated layouts and empty rows
 * Loop Carousel support
-* Current-user and explicit ACF object context selection
+* Current-user context and a searchable Specific Record picker for posts, pages, custom post types, users and taxonomy terms. Manual ACF object IDs remain supported.
+* Tab Rows combines a Loop Grid of one-tab Elementor Tabs widgets into one tab list with row-specific content.
 * True nested Repeater row sources through Repeater, Flexible Content, and Group field paths
 * Row-scoped nested Repeater loops: a Loop Grid or Loop Carousel inside a Repeater or Flexible Content Loop Item renders only the current row's nested rows
 * Allow nested Loop widgets: an opt-in Loop Item setting that puts Elementor's Loop Grid and Loop Carousel back in that template's widget panel
@@ -141,6 +142,11 @@ Yes, you can find the [usage guide here](https://calculabs.github.io/elementor-a
 
 
 == Changelog ==
+
+= 2.7.0 =
+
+* Pro: Pick a source by name under Query → Repeater Context → Specific Record. Existing manual IDs continue working. Context Inspector reports a missing or unpublished selection.
+* Pro: Enable Tab Rows on a Loop Grid to group one native Tabs widget per row. Design a single tab in the Loop Item and bind its title and content to your row fields.
 
 = 2.6.1 =
 
